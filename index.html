@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grecia · Junio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1b2d;
+    --blue: #1a3a5c;
+    --aegean: #2a6496;
+    --sky: #5ba3c9;
+    --gold: #c9a84c;
+    --cream: #f5f0e8;
+    --sand: #e8dfc8;
+    --white: #fefefe;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(42,100,150,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.15) 0%, transparent 50%);
+  }
+
+  header::after {
+    content: '~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~';
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    padding-bottom: 6px;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -1px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--sky);
+  }
+
+  .header-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .header-meta {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+  }
+
+  .meta-item {
+    text-align: center;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .meta-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px;
+  }
+
+  /* INTRO BANNER */
+  .intro-banner {
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    margin-bottom: 56px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .intro-banner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--blue);
+    line-height: 1.7;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(15,27,45,0.07);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .day-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .day-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 24px 28px;
+    gap: 20px;
+    border-bottom: 1px solid var(--sand);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-badge {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .day-title-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .day-title-block .day-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  .day-emoji {
+    font-size: 28px;
+  }
+
+  .day-body {
+    padding: 0 28px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s ease;
+  }
+
+  .day-body.open {
+    max-height: 1200px;
+    padding: 28px 28px;
+  }
+
+  /* SCHEDULE */
+  .schedule {
+    position: relative;
+  }
+
+  .schedule::before {
+    content: '';
+    position: absolute;
+    left: 52px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--sand);
+  }
+
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: start;
+  }
+
+  .schedule-item:last-child { margin-bottom: 0; }
+
+  .time-block {
+    text-align: right;
+    padding-right: 20px;
+    position: relative;
+    padding-top: 2px;
+  }
+
+  .time-block::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--aegean);
+    background: var(--white);
+  }
+
+  .time-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--aegean);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .schedule-content {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .schedule-content.highlight {
+    background: linear-gradient(135deg, #f0f7ff, #e8f4fd);
+    border: 1px solid rgba(42,100,150,0.15);
+  }
+
+  .schedule-content.free {
+    background: linear-gradient(135deg, #fdfaf3, #f5f0e8);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .schedule-content.night {
+    background: linear-gradient(135deg, #0f1b2d, #1a3a5c);
+    color: var(--white);
+  }
+
+  .content-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .highlight .content-label { color: var(--aegean); }
+  .free .content-label { color: var(--gold); }
+  .night .content-label { color: var(--sky); }
+  .schedule-content:not(.highlight):not(.free):not(.night) .content-label { color: var(--muted); }
+
+  .content-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .night .content-title { color: var(--white); }
+
+  .content-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .night .content-desc { color: rgba(255,255,255,0.65); }
+
+  .tag-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(42,100,150,0.1);
+    color: var(--aegean);
+  }
+
+  .tag.gold { background: rgba(201,168,76,0.12); color: #8a6d1a; }
+  .tag.dark { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); }
+
+  /* PORT DAY */
+  .port-day {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 32px;
+    padding: 28px;
+    box-shadow: 0 2px 20px rgba(15,27,45,0.07);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .port-day.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .port-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .port-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .port-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* SECTION DIVIDER */
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin: 48px 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::before, .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sand);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-tour { background: #2a6496; }
+  .dot-free { background: #c9a84c; }
+  .dot-night { background: #0f1b2d; }
+  .dot-transfer { background: #9ca3af; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* TOGGLE HINT */
+  .toggle-hint {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .chevron {
+    display: inline-block;
+    transition: transform 0.3s;
+    color: var(--aegean);
+    font-size: 14px;
+  }
+
+  .day-body.open ~ .day-header .chevron,
+  .day-header.open-header .chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 36px; }
+    .day-header { padding: 18px 18px; gap: 12px; }
+    .day-body.open { padding: 20px 18px; }
+    .schedule::before { left: 46px; }
+    .schedule-item { grid-template-columns: 90px 1fr; gap: 14px; }
+    .header-meta { gap: 24px; }
+    .meta-value { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-eyebrow">Itinerario Personalizado · 19 Pasajeros</p>
+  <h1><em>Grecia</em> Clásica</h1>
+  <p class="header-sub">Crucero por las Islas del Egeo</p>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">Destinos</span>
+      <span class="meta-value">5 islas</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Período</span>
+      <span class="meta-value">Jun 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Régimen</span>
+      <span class="meta-value">Privado</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="intro-banner">
+    <p>Visitas guiadas de no más de 3 horas a los sitios más icónicos de cada destino — el resto del día es tuyo para explorar, pasear y descubrir a tu propio ritmo.</p>
+  </div>
+
+  <!-- LEYENDA -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot dot-tour"></div> Tour incluido en cotización</div>
+    <div class="legend-item"><div class="legend-dot dot-free"></div> Tiempo libre personal</div>
+    <div class="legend-item"><div class="legend-dot dot-night"></div> Evento nocturno a bordo</div>
+    <div class="legend-item"><div class="legend-dot dot-transfer"></div> Traslado</div>
+  </div>
+
+  <div class="section-label">Lunes 8 de Junio</div>
+
+  <!-- MYKONOS -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-badge">Día 2</div>
+      <div class="day-title-block">
+        <h2>Mykonos</h2>
+        <p class="day-date">Lunes 8 Junio · Llegada 15:00 · Zarpe 23:00</p>
+      </div>
+      <div>
+        <div class="day-emoji">🏛️</div>
+        <div class="chevron">▾</div>
+      </div>
+    </div>
+    <div class="day-body open">
+      <div class="schedule">
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">16:00</span></div>
+          <div class="schedule-content highlight">
+            <div class="content-label">Tour Incluido · ~2.5 hrs</div>
+            <div class="content-title">Chora & Los Iconos de Mykonos</div>
+            <div class="content-desc">Recorrido por las calles blancas del centro histórico, Iglesia Paraportiani, barrio de La Pequeña Venecia y los célebres Molinos de Viento con vistas panorámicas al mar. El guía lleva al grupo a los puntos más fotogénicos.</div>
+            <div class="tag-row">
+              <span class="tag">Molinos de viento</span>
+              <span class="tag">Paraportiani</span>
+              <span class="tag">Pequeña Venecia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">18:30</span></div>
+          <div class="schedule-content free">
+            <div class="content-label">Tiempo Libre · 2.5 hrs</div>
+            <div class="content-title">Explore Chora a tu ritmo</div>
+            <div class="content-desc">Laberinto de callejuelas blancas, tiendas boutique, bares sobre el mar. Sunset desde Kastro's Bar o Bao's con vistas a los molinos. Cena opcional en Casa de la Abuela o Sakis Grill.</div>
+            <div class="tag-row">
+              <span class="tag gold">Libre</span>
+              <span class="tag gold">Sunset</span>
+              <span class="tag gold">Cena libre</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">21:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Traslado</div>
+            <div class="content-title">Regreso al crucero</div>
+            <div class="content-desc">A bordo antes de las 22:30 · Zarpe 23:00</div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">23:15</span></div>
+          <div class="schedule-content night">
+            <div class="content-label">Evento a bordo ✦</div>
+            <div class="content-title">Fiesta en la Bahía de Mykonos</div>
+            <div class="content-desc">El barco ancla frente a las luces de la isla más icónica de las Cícladas. DJ set, bailarinas, cócteles en esculturas de hielo. Dress code: look glam con toque azul. Solo adultos. Hasta la 01:30.</div>
+            <div class="tag-row">
+              <span class="tag dark">Solo adultos</span>
+              <span class="tag dark">Dress code</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Martes 9 de Junio</div>
+
+  <!-- HERAKLION -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-badge">Día 3</div>
+      <div class="day-title-block">
+        <h2>Heraklion, Creta</h2>
+        <p class="day-date">Martes 9 Junio · Llegada 09:00 · Zarpe 19:00</p>
+      </div>
+      <div>
+        <div class="day-emoji">🏺</div>
+        <div class="chevron">▾</div>
+      </div>
+    </div>
+    <div class="day-body open">
+      <div class="schedule">
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">09:30</span></div>
+          <div class="schedule-content highlight">
+            <div class="content-label">Tour Incluido · ~1.5 hrs</div>
+            <div class="content-title">Palacio de Knossos</div>
+            <div class="content-desc">El guía da vida a los mitos y leyendas de la civilización minoica en el sitio arqueológico más importante del Mediterráneo oriental. Foco en los puntos esenciales sin agotar el grupo.</div>
+            <div class="tag-row">
+              <span class="tag">Civilización minoica</span>
+              <span class="tag">Patrimonio UNESCO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">11:00</span></div>
+          <div class="schedule-content free">
+            <div class="content-label">Tiempo Libre · ~5 hrs</div>
+            <div class="content-title">Heraklion & Arcanes a tu paso</div>
+            <div class="content-desc">Mercado de Heraklion, fortaleza veneciana de Koules, callejuelas del centro histórico. Quien quiera puede acercarse al pintoresco pueblo de Arcanes. Almuerzo libre en taberna cretense.</div>
+            <div class="tag-row">
+              <span class="tag gold">Libre</span>
+              <span class="tag gold">Gastronomía local</span>
+              <span class="tag gold">Opcional: Arcanes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">17:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Opcional en grupo · ~1 hr</div>
+            <div class="content-title">Bodega Lyrarakis — Cata de vinos</div>
+            <div class="content-desc">Para quienes deseen: cata de vinos cretenses con maridaje de productos locales antes del regreso al crucero.</div>
+            <div class="tag-row">
+              <span class="tag">Vino cretense</span>
+              <span class="tag">Opcional</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">18:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Traslado</div>
+            <div class="content-title">Regreso al crucero</div>
+            <div class="content-desc">A bordo antes de las 18:30 · Zarpe 19:00</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Miércoles 10 de Junio</div>
+
+  <!-- RODAS -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-badge">Día 4</div>
+      <div class="day-title-block">
+        <h2>Rodas</h2>
+        <p class="day-date">Miércoles 10 Junio · Llegada 07:00 · Zarpe 18:00</p>
+      </div>
+      <div>
+        <div class="day-emoji">⚔️</div>
+        <div class="chevron">▾</div>
+      </div>
+    </div>
+    <div class="day-body open">
+      <div class="schedule">
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">09:00</span></div>
+          <div class="schedule-content highlight">
+            <div class="content-label">Tour Incluido · ~2.5 hrs</div>
+            <div class="content-title">Ciudad Medieval & Acrópolis de Lindos</div>
+            <div class="content-desc">Recorrido por la Ciudad Vieja de Rodas (Patrimonio UNESCO): Calle de los Caballeros, Palacio del Gran Maestre y la imponente Acrópolis de Lindos con sus vistas al Mediterráneo. Guía en inglés incluido (español bajo consulta).</div>
+            <div class="tag-row">
+              <span class="tag">Patrimonio UNESCO</span>
+              <span class="tag">Acrópolis de Lindos</span>
+              <span class="tag">Guía en inglés</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">11:30</span></div>
+          <div class="schedule-content free">
+            <div class="content-label">Tiempo Libre · ~5 hrs</div>
+            <div class="content-title">Rodas medieval a tu ritmo</div>
+            <div class="content-desc">Perderse entre las calles empedradas de la ciudad amurallada, probar la cocina griega local en Marco Polo Cafe o Mama Sofia, explorar el Puerto Mandraki con sus columnas y molinos medievales. Todo caminable.</div>
+            <div class="tag-row">
+              <span class="tag gold">Libre</span>
+              <span class="tag gold">Almuerzo libre</span>
+              <span class="tag gold">Compras</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">17:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Traslado</div>
+            <div class="content-title">Regreso al crucero</div>
+            <div class="content-desc">A bordo antes de las 17:30 · Zarpe 18:00</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Jueves 11 de Junio</div>
+
+  <!-- SANTORINI -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-badge">Día 5</div>
+      <div class="day-title-block">
+        <h2>Santorini</h2>
+        <p class="day-date">Jueves 11 Junio · Llegada 08:00 · Zarpe 18:30</p>
+      </div>
+      <div>
+        <div class="day-emoji">🌋</div>
+        <div class="chevron">▾</div>
+      </div>
+    </div>
+    <div class="day-body open">
+      <div class="schedule">
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">09:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Traslado</div>
+            <div class="content-title">Teleférico + encuentro con guía</div>
+            <div class="content-desc">Subida en teleférico (no incluido, ~6€) hasta Fira. Encuentro con el vehículo privado.</div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">09:15</span></div>
+          <div class="schedule-content highlight">
+            <div class="content-label">Tour Incluido · ~2.5 hrs</div>
+            <div class="content-title">Vistas volcánicas & Cata en Santo Wines</div>
+            <div class="content-desc">Profitis Elias (panorámica), Playa Roja y Playa Negra (fotos desde arriba), y cata de 3 vinos con surtidos en la bodega Santo Wines, con la caldera como telón de fondo.</div>
+            <div class="tag-row">
+              <span class="tag">Playa Roja</span>
+              <span class="tag">Playa Negra</span>
+              <span class="tag">Cata de vinos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">13:00</span></div>
+          <div class="schedule-content free">
+            <div class="content-label">Tiempo Libre · ~4 hrs</div>
+            <div class="content-title">Oia & Fira por cuenta propia</div>
+            <div class="content-desc">Traslado a Oia incluido: el pueblo más fotogénico del mundo, cúpulas azules, campanarios y vistas infinitas. Almuerzo libre, compras, café. Luego Fira para pasear antes del regreso.</div>
+            <div class="tag-row">
+              <span class="tag gold">Libre</span>
+              <span class="tag gold">Oia</span>
+              <span class="tag gold">Almuerzo libre</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">17:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Traslado</div>
+            <div class="content-title">Regreso al crucero</div>
+            <div class="content-desc">Teleférico de regreso (no incluido) · A bordo antes de las 18:00 · Zarpe 18:30</div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">19:00</span></div>
+          <div class="schedule-content night">
+            <div class="content-label">Evento a bordo ✦</div>
+            <div class="content-title">Puesta de Sol Infinita — Archipiélago de Santorini</div>
+            <div class="content-desc">El barco se posiciona frente a la roca volcánica y las casas blancas. DJ ambient en cubierta 12, la proa iluminada en rosa, naranja y dorado. Cócteles con notas florales. El momento más mágico del viaje.</div>
+            <div class="tag-row">
+              <span class="tag dark">Cubierta 12</span>
+              <span class="tag dark">19:00–21:00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Viernes 12 de Junio</div>
+
+  <!-- ATENAS -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-badge">Día 6</div>
+      <div class="day-title-block">
+        <h2>Atenas</h2>
+        <p class="day-date">Viernes 12 Junio · Llegada 07:00 · Zarpe 23:00</p>
+      </div>
+      <div>
+        <div class="day-emoji">🏟️</div>
+        <div class="chevron">▾</div>
+      </div>
+    </div>
+    <div class="day-body open">
+      <div class="schedule">
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">09:00</span></div>
+          <div class="schedule-content highlight">
+            <div class="content-label">Tour Incluido · ~3 hrs</div>
+            <div class="content-title">La Acrópolis & Su Museo</div>
+            <div class="content-desc">Estadio Panatenaico (exterior), panorámica de la ciudad, y subida a la Roca Sagrada: los Propíleos, el Templo de Atenea Nike, el Erecteón y el Partenón. Guía oficial en español incluido. Entrada incluida en cotización.</div>
+            <div class="tag-row">
+              <span class="tag">Partenón</span>
+              <span class="tag">Guía en español</span>
+              <span class="tag">Entrada incluida</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">11:30</span></div>
+          <div class="schedule-content highlight">
+            <div class="content-label">Incluido · ~1 hr</div>
+            <div class="content-title">Museo de la Acrópolis</div>
+            <div class="content-desc">Una de las maravillas de la arquitectura contemporánea. Las esculturas originales del Partenón y los hallazgos de las excavaciones, con la Acrópolis visible a través del cristal. Entrada incluida en cotización.</div>
+            <div class="tag-row">
+              <span class="tag">Arquitectura moderna</span>
+              <span class="tag">Entrada incluida</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">12:30</span></div>
+          <div class="schedule-content free">
+            <div class="content-label">Tiempo Libre · ~8 hrs</div>
+            <div class="content-title">Atenas es tuya</div>
+            <div class="content-desc">Almuerzo en el barrio Plaka. Paseo por Monastiraki y su mercado. Café con vista en Couleur Locale. Quien quiera puede subir al Monte Lycabettus al atardecer para la mejor panorámica de la ciudad. Cena antes del regreso al puerto.</div>
+            <div class="tag-row">
+              <span class="tag gold">Libre</span>
+              <span class="tag gold">Plaka</span>
+              <span class="tag gold">Monastiraki</span>
+              <span class="tag gold">Lycabettus (sunset)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="time-block"><span class="time-tag">21:00</span></div>
+          <div class="schedule-content">
+            <div class="content-label">Traslado incluido</div>
+            <div class="content-title">Regreso al Puerto del Pireo</div>
+            <div class="content-desc">A bordo antes de las 22:30 · Zarpe 23:00 · Fin del crucero mañana en Estambul.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTA FINAL -->
+  <div class="section-label">Nota de la agencia</div>
+
+  <div class="port-day visible" style="flex-direction:column; align-items:flex-start;">
+    <div style="display:flex; gap:16px; align-items:center; margin-bottom:14px;">
+      <div class="port-icon">📋</div>
+      <div class="port-info">
+        <h3>Servicios incluidos en la cotización</h3>
+        <p>565 EUR por persona · Base 19 pax</p>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;">
+      <div style="font-size:13px; color:var(--muted); background:var(--cream); padding:12px 14px; border-radius:8px;">✓ Tours privados en los 5 destinos</div>
+      <div style="font-size:13px; color:var(--muted); background:var(--cream); padding:12px 14px; border-radius:8px;">✓ Traslados según itinerario</div>
+      <div style="font-size:13px; color:var(--muted); background:var(--cream); padding:12px 14px; border-radius:8px;">✓ Guía oficial en español (Atenas)</div>
+      <div style="font-size:13px; color:var(--muted); background:var(--cream); padding:12px 14px; border-radius:8px;">✓ Entrada Acrópolis + Museo</div>
+      <div style="font-size:13px; color:var(--muted); background:var(--cream); padding:12px 14px; border-radius:8px;">✓ Asistencia 24/7 en español</div>
+      <div style="font-size:13px; color:var(--muted); background:var(--cream); padding:12px 14px; border-radius:8px;">✓ Cata en bodega Lyrarakis (Creta)</div>
+    </div>
+    <p style="margin-top:14px; font-size:12px; color:var(--muted);">⚠ No incluye: comidas, teleférico Santorini, seguro médico, propinas. Cotización válida 15 días.</p>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Grecia Clásica · Junio 2026</strong><br><br>
+  Cotización preparada por Melina Moisidelis Perusquia · 19 pasajeros · Privado
+</footer>
+
+<script>
+  function toggleDay(header) {
+    const card = header.parentElement;
+    const body = card.querySelector('.day-body');
+    const chevron = header.querySelector('.chevron');
+    body.classList.toggle('open');
+    chevron.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.day-card, .port-day').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
